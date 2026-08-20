@@ -14,6 +14,57 @@ html, body {
   margin: 10px 0 4px;
 }
 
+.controls {
+  width: 660px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 6px 0 10px;
+  padding: 10px 16px;
+  border: 1px solid #e8dede;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  box-sizing: border-box;
+}
+
+.control-row,
+.toggle-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #683838;
+  font-size: 13px;
+}
+
+.control-row span {
+  min-width: 48px;
+}
+
+input[type="range"] {
+  width: 140px;
+}
+
+strong {
+  min-width: 36px;
+  text-align: right;
+  color: #4d1f1f;
+}
+
+button {
+  border: 1px solid #d4b5b5;
+  border-radius: 8px;
+  background: #fff;
+  color: #5f2b2b;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #fef3f3;
+}
+
 canvas {
   border: 1px solid #ddd;
 }

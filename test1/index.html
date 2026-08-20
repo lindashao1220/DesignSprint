@@ -7,6 +7,28 @@
 </head>
 <body>
   <div id="hint">Click anywhere to drop a distortion point — press <b>R</b> to reset</div>
+
+  <div class="controls">
+    <label class="control-row">
+      <span>Radius</span>
+      <input id="radiusSlider" type="range" min="30" max="220" step="1" value="120">
+      <strong id="radiusValue">120</strong>
+    </label>
+
+    <label class="control-row">
+      <span>Force</span>
+      <input id="forceSlider" type="range" min="0.2" max="2" step="0.1" value="0.9">
+      <strong id="forceValue">0.90</strong>
+    </label>
+
+    <label class="toggle-row">
+      <input id="cascadeToggle" type="checkbox" checked>
+      <span>Auto cascade</span>
+    </label>
+
+    <button id="resetButton" type="button">Reset distortions</button>
+  </div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
   <script src="sketch.js"></script>
 </body>

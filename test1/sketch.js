@@ -12,9 +12,58 @@ const DEFAULT_CONFIG = {
 
 let config = { ...DEFAULT_CONFIG };
 let attractors = [];
+let radiusSlider;
+let forceSlider;
+let cascadeToggle;
+let radiusValue;
+let forceValue;
+let resetButton;
 
 function setup() {
   createCanvas(W, H);
+
+  radiusSlider = document.getElementById('radiusSlider');
+  forceSlider = document.getElementById('forceSlider');
+  cascadeToggle = document.getElementById('cascadeToggle');
+  radiusValue = document.getElementById('radiusValue');
+  forceValue = document.getElementById('forceValue');
+  resetButton = document.getElementById('resetButton');
+
+  if (radiusSlider) {
+    radiusSlider.addEventListener('input', () => {
+      config.impactRadius = Number(radiusSlider.value);
+      updateControlLabels();
+    });
+  }
+
+  if (forceSlider) {
+    forceSlider.addEventListener('input', () => {
+      config.impactForce = Number(forceSlider.value);
+      updateControlLabels();
+    });
+  }
+
+  if (cascadeToggle) {
+    cascadeToggle.addEventListener('change', () => {
+      config.autoCascade = cascadeToggle.checked;
+    });
+  }
+
+  if (resetButton) {
+    resetButton.addEventListener('click', () => {
+      attractors = [];
+    });
+  }
+
+  updateControlLabels();
+}
+
+function updateControlLabels() {
+  if (radiusSlider) radiusSlider.value = String(config.impactRadius);
+  if (forceSlider) forceSlider.value = String(config.impactForce);
+  if (cascadeToggle) cascadeToggle.checked = config.autoCascade;
+  if (radiusValue) radiusValue.textContent = config.impactRadius.toFixed(0);
+  if (forceValue) forceValue.textContent = config.impactForce.toFixed(2);
 }
 
 function draw() {
